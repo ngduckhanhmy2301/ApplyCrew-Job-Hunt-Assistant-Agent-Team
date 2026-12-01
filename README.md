@@ -4,6 +4,8 @@ A small multi-agent job-hunt assistant built on the Claude API. It reads your **
 **LinkedIn** job-alert emails from Gmail, writes every job into an Excel tracker, flags **whether the
 job requires Finnish**, and tailors an ATS-friendly CV and cover letter for each job you can apply to.
 
+🇻🇳 Hướng dẫn tiếng Việt: [HUONG-DAN.md](HUONG-DAN.md)
+
 Two ways to run it:
 - **Python app** (this folder): `python main.py run` on your own computer, described below.
 - **Inside Claude, no code**: give Claude the Gmail connector and follow
