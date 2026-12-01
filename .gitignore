@@ -1,0 +1,26 @@
+# Secrets
+.env
+credentials.json
+token.json
+telegram_chat_id.txt
+
+# Personal data: never commit
+data/
+output/
+applications/
+descriptions/
+*.xlsx
+*.docx
+*.pdf
+cv/*
+!cv/README.txt
+!cv/*.example.md
+!cv/tailor_instructions.md
+claude-runbook/state/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.zip
