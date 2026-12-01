@@ -5,9 +5,9 @@
 - **Rosie**: viết CV và cover letter riêng cho từng job (chuẩn ATS, 1 trang), chỉ dùng thông tin có trong CV cũ của bạn, không bịa.
 - **Steve**: điều phối, kiểm tra lại CV và báo cáo.
 
-Có 2 cách dùng.
+Có 2 cách dùng. (cách 2 không tốn phí API)
 
-## Cách A: Chạy trên máy tính (Python)
+## Cách A: Chạy trên máy tính (Python) (tốn phí API)
 
 **1. Tải code**
 ```bash
@@ -52,14 +52,14 @@ Kết quả: file `data/jobs.xlsx` và mỗi job một thư mục gồm CV, cove
 
 Muốn chạy tự động mỗi sáng: dùng Task Scheduler (Windows) hoặc cron (macOS/Linux), xem README.
 
-## Cách B: Không cần code, chạy trong Claude
+## Cách B: Không cần code, chạy trong Claude. (cách này không tốn phí API)
 
 1. Trong Claude, kết nối **Gmail connector** với Gmail nhận thông báo việc làm.
 2. Mở `claude-runbook/RUNBOOK.md`, điền phần "Fill in first" (Gmail, thư mục CV, file tracker).
 3. Đưa file đó vào một Claude project và đặt lịch: "Follow RUNBOOK.md" mỗi 2 ngày.
 
 ## Lưu ý
-- Chi phí API khoảng 0,5–2 USD mỗi lần chạy (tùy số job). Có thể dùng model rẻ hơn cho bước đọc email: `AUTOBOT_SCRAPER_MODEL=claude-haiku-5-5`.
+- Có thể dùng model rẻ hơn cho bước đọc email: `AUTOBOT_SCRAPER_MODEL=claude-haiku-5-5`.
 - Bot chỉ có quyền **đọc** Gmail, không gửi/xóa mail.
 - File cá nhân (`.env`, `credentials.json`, CV, Excel, `.docx`, `.pdf`) đã nằm trong `.gitignore`, không bị đẩy lên GitHub nếu bạn fork repo.
 - Luôn đọc lại CV trước khi nộp; mục "verify" trong `notes.md` liệt kê những gì cần kiểm tra.
