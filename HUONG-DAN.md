@@ -11,8 +11,8 @@ Có 2 cách dùng.
 
 **1. Tải code**
 ```bash
-git clone https://github.com/steveho996/CV-auto-apply-agent-team.git
-cd CV-auto-apply-agent-team
+git clone https://github.com/steveho996/ApplyCrew-Job-Hunt-Assistant-Agent-Team.git
+cd ApplyCrew-Job-Hunt-Assistant-Agent-Team
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt

@@ -60,8 +60,8 @@ You need Python 3.10 or newer.
 **1. Install**
 
 ```bash
-git clone https://github.com/steveho996/CV-auto-apply-agent-team.git
-cd CV-auto-apply-agent-team
+git clone https://github.com/steveho996/ApplyCrew-Job-Hunt-Assistant-Agent-Team.git
+cd ApplyCrew-Job-Hunt-Assistant-Agent-Team
 python -m venv .venv
 # Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
@@ -117,9 +117,9 @@ python main.py status 3fa9c01b2e --response Interview
 ### Run it automatically every morning
 
 - **Windows**: Task Scheduler → Create Basic Task → Daily → Action "Start a program":
-  Program `C:\path\to\CV-auto-apply-agent-team\.venv\Scripts\python.exe`, arguments `main.py run`, "Start in" `C:\path\to\CV-auto-apply-agent-team`.
+  Program `C:\path\to\ApplyCrew-Job-Hunt-Assistant-Agent-Team\.venv\Scripts\python.exe`, arguments `main.py run`, "Start in" `C:\path\to\ApplyCrew-Job-Hunt-Assistant-Agent-Team`.
 - **macOS / Linux**: `crontab -e` and add
-  `0 8 * * * cd /path/to/CV-auto-apply-agent-team && .venv/bin/python main.py run >> data/run.log 2>&1`
+  `0 8 * * * cd /path/to/ApplyCrew-Job-Hunt-Assistant-Agent-Team && .venv/bin/python main.py run >> data/run.log 2>&1`
 
 ## How the Finnish check works
 
