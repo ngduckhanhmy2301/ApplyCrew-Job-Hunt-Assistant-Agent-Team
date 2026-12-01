@@ -8,12 +8,12 @@ Paste this file into a Claude project (or keep it in the project files) and sche
 Agents: **Steve** = lead agent (runs this plan, reviews, reports), **An** = job crawler (steps 2-4),
 **Rosie** = CV / cover letter tailor (step 5). Rename them if you like.
 
-## Fill in first
+## Fill in first (if anything is missing, ask the user in the chat and save the answer)
 - Gmail account with the alerts: `<your.name@gmail.com>`
 - CV library (read only): `<path to your CV folder, with category subfolders such as Data, Marketing>`
 - Tracker: `<path>/jobs.xlsx` (columns as in `autobot/job_store.py`)
 - Application folders: `<path>/Auto-Apply/Jobs`
-- Your files: `cv/cv_fixed_blocks.md`, `cv/personal_traits.md`, `cv/tailor_instructions.md`
+- Your files: `cv/cv_fixed_blocks.md`, `cv/personal_traits.md`, `cv/tailor_instructions.md` (on first setup, build the first two from the uploaded CVs and show them to the user). Keep personal files out of git.
 - State files kept next to this runbook: `state/last_run.txt`, `state/processed_emails.txt`,
   `state/removed_jobs.txt` (jobs you deleted; never re-add them)
 

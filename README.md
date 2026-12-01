@@ -7,9 +7,44 @@ job requires Finnish**, and tailors an ATS-friendly CV and cover letter for each
 🇻🇳 Hướng dẫn tiếng Việt: [HUONG-DAN.md](HUONG-DAN.md)
 
 Two ways to run it:
-- **Python app** (this folder): `python main.py run` on your own computer, described below.
-- **Inside Claude, no code**: give Claude the Gmail connector and follow
-  [`claude-runbook/RUNBOOK.md`](claude-runbook/RUNBOOK.md) on a schedule.
+- **[Option B: no code, no API fee](#option-b-no-code-no-api-fee-run-it-inside-claude)**: Claude runs it for you with the Gmail connector. Best for most people.
+- **Option A: Python app**: `python main.py run` on your own computer with your own Claude API key (pay per use). See [Setup](#setup-about-15-minutes-once).
+
+## Option B: no code, no API fee (run it inside Claude)
+
+Claude does all the work for you: it reads your alert emails through the Gmail connector, follows
+[`claude-runbook/RUNBOOK.md`](claude-runbook/RUNBOOK.md), and writes the tracker and the CVs. Nothing to
+install, no API key. Runs count toward your normal Claude plan usage, with no extra fee.
+
+**What you need:** a paid Claude plan (Pro or higher), a Gmail account, a free GitHub account.
+
+1. **Get job alerts into Gmail.** On LinkedIn, search for the jobs you want and switch on *Job alert*. On
+   Duunitori, save a search and turn on *Hakuvahti* (email alerts). Use the same Gmail for both.
+2. **Copy this repo.** Sign in to GitHub, open https://github.com/steveho996/ApplyCrew-Job-Hunt-Assistant-Agent-Team and click **Fork** (top right) → **Create fork**.
+   You now have your own copy.
+3. **Connect Claude to Gmail and GitHub.** On claude.ai open **Settings → Connectors**, connect **Gmail**
+   (the account with the alerts). Then connect GitHub at https://claude.ai/connect-github.
+4. **Start a project.** Go to https://claude.ai/code, create a new project and add your fork as its
+   repository.
+5. **Upload your CVs.** Drop 2–5 of your recent CVs and cover letters (.docx or .pdf) into the project
+   files. More detail = better tailored CVs. The bot never invents anything that is not in them.
+6. **Let Claude set it up.** Paste this message into the project chat:
+
+   > Set up this job bot for me. Read claude-runbook/RUNBOOK.md. Use my uploaded CVs to create
+   > cv/cv_fixed_blocks.md and cv/personal_traits.md (show me both to check), and ask me for anything else
+   > you need: my Gmail, which jobs I want (titles, junior or senior, cities) and my Finnish level.
+   > Keep my personal files in the project files only, never commit them to GitHub. Then do a first run.
+
+7. **Check the first run.** Claude replies with the jobs it found, which ones need Finnish, and a folder
+   per job with a tailored CV, cover letter and notes.md. Download them from the project files. Tell Claude
+   what to change in plain words ("shorter summary", "only Helsinki jobs").
+8. **Put it on a schedule.** Send: *"Run RUNBOOK.md every 2 days at 8:00 and report here."* From then on
+   new jobs and CVs appear on their own.
+9. **Apply.** Read each CV once (notes.md lists what to verify), open the apply link from the tracker and
+   send it yourself.
+
+Tip: if you use the Claude desktop app, you can let Claude save the tracker and CV folders straight into a
+folder on your computer.
 
 ## Agents
 
@@ -54,6 +89,8 @@ Close the file in Excel while the bot runs, or it cannot save.
 You can change the plan in plain words: `python main.py run "only scrape, don't tailor anything"`, or edit `MASTER_PLAN` in `autobot/orchestrator.py`.
 
 ## Setup (about 15 minutes, once)
+
+This is Option A (Python, needs an API key). For the no-code way see Option B above.
 
 You need Python 3.10 or newer.
 

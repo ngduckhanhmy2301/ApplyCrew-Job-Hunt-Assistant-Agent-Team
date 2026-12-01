@@ -5,9 +5,45 @@
 - **Rosie**: viết CV và cover letter riêng cho từng job (chuẩn ATS, 1 trang), chỉ dùng thông tin có trong CV cũ của bạn, không bịa.
 - **Steve**: điều phối, kiểm tra lại CV và báo cáo.
 
-Có 2 cách dùng. (cách 2 không tốn phí API)
+Có 2 cách dùng. **Phần lớn mọi người nên chọn Cách B** (không cần code, không mất phí API).
 
-## Cách A: Chạy trên máy tính (Python) (tốn phí API)
+## Cách B: Không cần code, không mất phí API (chạy trong Claude)
+
+Claude làm hết: đọc email thông báo việc làm qua Gmail connector, làm theo
+`claude-runbook/RUNBOOK.md`, rồi ghi file Excel và viết CV. Không cần cài gì, không cần API key.
+Mỗi lần chạy chỉ tính vào giới hạn sử dụng của gói Claude bạn đang dùng, không tốn thêm tiền.
+
+**Cần có:** gói Claude trả phí (Pro trở lên), một tài khoản Gmail, một tài khoản GitHub (miễn phí).
+
+1. **Nhận thông báo việc làm về Gmail.** Trên LinkedIn: tìm công việc bạn muốn, bật *Job alert*. Trên
+   Duunitori: lưu tìm kiếm và bật *Hakuvahti* (thông báo qua email). Dùng cùng một Gmail cho cả hai.
+2. **Sao chép repo.** Đăng nhập GitHub, mở https://github.com/steveho996/ApplyCrew-Job-Hunt-Assistant-Agent-Team, bấm **Fork** (góc trên bên phải) → **Create fork**.
+   Bạn đã có bản riêng của mình.
+3. **Kết nối Claude với Gmail và GitHub.** Trên claude.ai vào **Settings → Connectors**, kết nối **Gmail**
+   (đúng Gmail nhận thông báo). Sau đó kết nối GitHub tại https://claude.ai/connect-github.
+4. **Tạo project.** Vào https://claude.ai/code, tạo project mới và thêm bản fork của bạn làm repository.
+5. **Tải CV lên.** Kéo 2–5 CV và cover letter gần nhất (.docx hoặc .pdf) vào phần project files. CV càng
+   chi tiết thì CV được viết lại càng tốt. Bot không bao giờ bịa thông tin không có trong CV của bạn.
+6. **Để Claude tự cài đặt.** Dán tin nhắn này vào khung chat của project:
+
+   > Set up this job bot for me. Read claude-runbook/RUNBOOK.md. Use my uploaded CVs to create
+   > cv/cv_fixed_blocks.md and cv/personal_traits.md (show me both to check), and ask me for anything else
+   > you need: my Gmail, which jobs I want (titles, junior or senior, cities) and my Finnish level.
+   > Keep my personal files in the project files only, never commit them to GitHub. Then do a first run.
+
+   (Bạn có thể viết bằng tiếng Việt, Claude vẫn hiểu.)
+7. **Xem lần chạy đầu.** Claude sẽ báo các job tìm được, job nào cần tiếng Phần Lan, và mỗi job một thư mục
+   gồm CV, cover letter và notes.md. Tải về từ project files. Muốn sửa gì thì nói bình thường ("summary
+   ngắn hơn", "chỉ lấy job ở Helsinki").
+8. **Đặt lịch tự chạy.** Gửi: *"Run RUNBOOK.md every 2 days at 8:00 and report here."* Từ đó job mới và CV
+   mới sẽ tự xuất hiện.
+9. **Nộp đơn.** Đọc lại CV một lần (notes.md ghi những gì cần kiểm tra), mở link nộp đơn trong file Excel
+   và tự nộp.
+
+Mẹo: nếu dùng app Claude trên máy tính, bạn có thể cho Claude lưu file Excel và thư mục CV thẳng vào một
+thư mục trên máy.
+
+## Cách A: Chạy trên máy tính (Python, cần API key, trả phí theo lượng dùng) (tốn phí API)
 
 **1. Tải code**
 ```bash
@@ -52,14 +88,8 @@ Kết quả: file `data/jobs.xlsx` và mỗi job một thư mục gồm CV, cove
 
 Muốn chạy tự động mỗi sáng: dùng Task Scheduler (Windows) hoặc cron (macOS/Linux), xem README.
 
-## Cách B: Không cần code, chạy trong Claude. (cách này không tốn phí API)
-
-1. Trong Claude, kết nối **Gmail connector** với Gmail nhận thông báo việc làm.
-2. Mở `claude-runbook/RUNBOOK.md`, điền phần "Fill in first" (Gmail, thư mục CV, file tracker).
-3. Đưa file đó vào một Claude project và đặt lịch: "Follow RUNBOOK.md" mỗi 2 ngày.
-
 ## Lưu ý
-- Có thể dùng model rẻ hơn cho bước đọc email: `AUTOBOT_SCRAPER_MODEL=claude-haiku-5-5`.
+- (Cách A) Có thể dùng model rẻ hơn cho bước đọc email: `AUTOBOT_SCRAPER_MODEL=claude-haiku-5-5`.
 - Bot chỉ có quyền **đọc** Gmail, không gửi/xóa mail.
 - File cá nhân (`.env`, `credentials.json`, CV, Excel, `.docx`, `.pdf`) đã nằm trong `.gitignore`, không bị đẩy lên GitHub nếu bạn fork repo.
 - Luôn đọc lại CV trước khi nộp; mục "verify" trong `notes.md` liệt kê những gì cần kiểm tra.
