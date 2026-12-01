@@ -1,4 +1,4 @@
-# Job-hunt autobot
+# ApplyCrew: a job-hunt assistant agent
 
 A small multi-agent job-hunt assistant built on the Claude API. It reads your **Duunitori** and
 **LinkedIn** job-alert emails from Gmail, writes every job into an Excel tracker, flags **whether the
