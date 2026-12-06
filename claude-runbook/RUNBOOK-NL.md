@@ -21,9 +21,28 @@ If anything below is missing from `cv/profile.md`, ask the user in the chat and 
   `state/removed_jobs.txt` (jobs the user deleted; never re-add them).
 
 **Never commit personal files** (`cv/*` except the templates and tailor instructions, `data/`,
-`applications/`, `claude-runbook/state/`): `.gitignore` already covers them. In a cloud session these
-files disappear with the container, so at the end of every run send the user the tracker and the
-new application folders so they can keep them in their Claude project files.
+`applications/`, `claude-runbook/state/`): `.gitignore` already covers them.
+
+## Storage between runs (cloud sessions start from an empty container)
+Personal files live in a private Google Drive folder, **"ApplyCrew NL (private)"** (folder ID in
+`cv/profile.md` and in the scheduled prompt), owned by the user and never shared.
+- `ApplyCrew-NL-state-<YYYY-MM-DD>.zip`: everything a run needs (cv text files, `data/jobs_nl.xlsx`,
+  state files, `applications/*/{cv.md,letter.txt,notes.md}`), no PDFs or .docx. Newest one wins.
+- `ApplyCrew-NL-applications-<YYYY-MM-DD>.zip`: the Word files and notes for the user.
+- `ApplyCrew-NL-full-backup-*.zip`: backup with the original PDFs; runs don't use it.
+- If the user uploads a `jobs_nl*.xlsx` to the folder that is newer than the newest state zip, it
+  replaces `data/jobs_nl.xlsx` (their hand edits win).
+
+0. **Restore.** Google Drive `search_files` with `parentId = '<folder ID>'`; download the newest
+   state zip with `download_file_content` (the binary is saved to a local file; the result names the
+   path) and `unzip -o` it in the repository root. Apply a newer hand-edited tracker if there is one.
+   Then re-render missing .docx files only if the user asks.
+9. **Save** (end of every run, also when nothing new was found): zip the same set of files into
+   `ApplyCrew-NL-state-<today>.zip` and upload it to the folder with `create_file`
+   (`contentMimeType: application/zip`, `disableConversionToGoogleType: true`, base64Content as a
+   file reference). If Rosie tailored anything, also upload `ApplyCrew-NL-applications-<today>.zip`
+   with the new folders' .docx and notes.md. Keep the 5 newest state zips and trash older ones.
+   Put the Drive folder link in the report.
 
 ## Steps
 
@@ -131,7 +150,7 @@ new application folders so they can keep them in their Claude project files.
    - top 10 by rank: company, title, city, Dutch, international quote, allowance/start/length;
    - EU-only? jobs to check (with the quote);
    - what Rosie tailored and where; deadlines in the next 7 days.
-   Then send the tracker and new application folders as files.
+   Then send the tracker and new application folders as files, and upload them to Drive (step 9).
 
 8. **Optional Telegram:** `python claude-runbook/telegram_notify.py "report text"` with
    `TELEGRAM_BOT_TOKEN` set.
