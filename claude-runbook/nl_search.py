@@ -19,7 +19,9 @@ NETHERLANDS_GEO_ID = "102890719"
 H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
                    "Chrome/120 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
 DEFAULT_KEYWORDS = ["brand strategy intern", "marketing intern", "communications intern",
-                    "content intern", "social media intern", "research insights intern"]
+                    "content intern", "social media intern", "research insights intern",
+                    # NGOs / non-profits / international organisations
+                    "NGO communications intern", "non-profit intern", "advocacy intern", "humanitarian intern"]
 
 
 def get(params: dict, tries: int = 4):

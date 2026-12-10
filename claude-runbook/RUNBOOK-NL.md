@@ -5,7 +5,7 @@ A version of `RUNBOOK.md` for a non-EU student who speaks no Dutch and is lookin
 agreement, so employers never need to sponsor a visa. Same agents: **Steve** = lead (runs the plan,
 reviews, reports), **An** = job crawler (steps 2-4), **Rosie** = CV / cover letter tailor (step 5).
 
-Schedule a prompt like "Follow claude-runbook/RUNBOOK-NL.md" every 2 days.
+Schedule a prompt like "Follow claude-runbook/RUNBOOK-NL.md" daily.
 
 ## Fill in first (personal values live in `cv/profile.md`, which is git-ignored)
 If anything below is missing from `cv/profile.md`, ask the user in the chat and save the answer there.
@@ -62,9 +62,10 @@ Personal files live in a private Google Drive folder, **"ApplyCrew NL (private)"
    - Append the thread IDs to `processed_emails.txt` and write the current UTC time to
      `last_run.txt` at the end of the run.
 
-2b. **Backup search (first run, or when the alerts bring fewer than 5 new jobs).**
-   `python claude-runbook/nl_search.py` searches LinkedIn's public job search (internship level,
-   posted in the last 7 days by default) for the target fields in the five big cities and writes
+2b. **Backup search (every run).**
+   `python claude-runbook/nl_search.py --days 2` (daily runs; use `--days 7` on a first run) searches
+   LinkedIn's public job search (internship level) for the target fields, including NGO / non-profit
+   keywords, across the Netherlands and writes
    `jobs_raw.tsv`. Treat these exactly like alert jobs. Say in the report how many came from here.
 
 3. **Read each posting** (`python claude-runbook/fetch_postings.py` with `jobs_raw.tsv`: LinkedIn guest
@@ -77,8 +78,10 @@ Personal files live in a private Google Drive folder, **"ApplyCrew NL (private)"
    Drop everything else (junior, medior, senior, lead, manager, "x years of experience" jobs...).
    Count dropped jobs in the report; don't add them.
 
-3b. **Field filter.** Keep internships in the target fields in `cv/profile.md`. Drop internships that
-   are clearly in another field (software engineering, finance/accounting, mechanical, legal...)
+3b. **Field filter.** Keep internships in the target fields in `cv/profile.md`, at companies, agencies
+   and NGOs / non-profits / international organisations alike (if the profile allows NGOs; put "NGO"
+   in the Field column, e.g. "NGO: communications"). Unpaid internships: keep, write "Allowance:
+   unpaid" in Notes. Drop internships that are clearly in another field (software engineering, finance/accounting, mechanical, legal...)
    and count them in the report.
 
 3c. **Dutch check.** Decide and quote the deciding sentence in "Dutch evidence":

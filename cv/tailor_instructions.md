@@ -34,6 +34,11 @@ Step 3 — Tailor the CV
 * Length: always 1 page (student internship CV).
 * Header: keep the availability line from `cv/cv_fixed_blocks.md` (start date, length, internship agreement via the university, no visa sponsorship needed) directly under the contact line.
 
+NGOs / non-profits: open the letter with the organisation's mission or the specific programme and why the
+candidate's experience helps it (audience insight, storytelling, events, cross-cultural work). Never claim
+a cause, volunteering or topic knowledge (climate, development, humanitarian work) the source files do not
+show: name it as something to learn and flag it in notes.md.
+
 Step 4 — ATS Audit
 Check and fix:
 
